@@ -37,7 +37,7 @@
 .building-popup{position:fixed;z-index:15;width:360px;max-height:calc(100dvh - 130px);overflow:auto;border-radius:16px;padding:20px;background:linear-gradient(145deg,rgba(20,45,88,.97),rgba(15,31,61,.96));border:1px solid rgba(78,126,193,.4);box-shadow:0 16px 55px rgba(0,8,24,.48);backdrop-filter:blur(16px);color:#dce8f7}
 .popup-heading{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:18px}.popup-heading h2{font-size:16px;color:#fff}.popup-heading p{font-size:12px;color:#8190a5;margin-top:8px}.popup-heading button{border:0;background:transparent;color:#84a8d6;padding:0 4px;font-size:22px;line-height:22px}
 .popup-device-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.popup-device-stats>div{padding:14px 12px;background:rgba(31,61,112,.65);border:1px solid rgba(83,132,196,.2);border-radius:12px}.popup-device-stats i{color:#72b7ff;margin-right:7px}.popup-device-stats span{font-size:12px;color:#99b7df}.popup-device-stats p{margin-top:12px;color:#a8bdd6}.popup-device-stats strong{font:500 26px D-DIN-PRO,'Microsoft YaHei',sans-serif;color:#53dfad}.popup-device-stats small{font-size:12px;white-space:nowrap}
-.popup-subtitle{font-size:12px;color:#99c7ff;margin:20px 0 10px}.popup-alarm-stats{display:grid;grid-template-columns:repeat(3,1fr);padding:14px 8px;background:rgba(31,61,112,.65);border:1px solid rgba(83,132,196,.2);border-radius:12px}.popup-alarm-stats>div{display:flex;flex-direction:column;align-items:center;gap:8px}.popup-alarm-stats strong{font:500 26px D-DIN-PRO,'Microsoft YaHei',sans-serif;color:#ffad46}.popup-alarm-stats>div:first-child strong{color:#72b7ff}.popup-alarm-stats span{font-size:12px;color:#a8bdd6}
+.popup-subtitle{font-size:12px;color:#99c7ff;margin:20px 0 10px}.popup-alarm-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:14px 8px;background:rgba(31,61,112,.65);border:1px solid rgba(83,132,196,.2);border-radius:12px}.popup-alarm-stats>div{display:flex;flex-direction:column;align-items:center;gap:8px}.popup-alarm-stats strong{font:500 26px D-DIN-PRO,'Microsoft YaHei',sans-serif;color:#ffad46}.popup-alarm-stats>div:first-child strong{color:#72b7ff}.popup-alarm-stats span{font-size:12px;color:#a8bdd6}
 .popup-events{max-height:165px;overflow:auto;display:flex;flex-direction:column;gap:7px}.popup-events>button{display:flex;align-items:center;gap:7px;text-align:left;padding:10px;background:rgba(67,59,77,.45);border:1px solid transparent;font-size:12px}.popup-events>button:hover{border-color:#0879ff}.popup-events i,.popup-events time{color:#ffad46}.popup-events>button>span{flex:1}.popup-events em{font-style:normal;font-size:12px}.popup-empty{padding:22px;text-align:center;font-size:12px;color:#8190a5}.popup-empty i{color:#53dfad;margin-right:7px}
 .drawer-mask{z-index:25;background:rgba(2,11,23,.3);backdrop-filter:blur(2px)}.detail{background:linear-gradient(145deg,#142d58,#0f1f3d)}
 @media(min-width:1750px){.left-side{width:300px}.right-side{width:350px}.metrics,.map-toolbar,.bottom-summary,.selection{left:328px;right:378px}}
@@ -105,7 +105,7 @@
 .floor-left-column{position:absolute;z-index:4;top:80px;left:20px;bottom:24px;width:300px;display:flex;flex-direction:column;gap:12px;pointer-events:none;min-height:0}
 .floor-left-column .floor-device-key{position:relative;inset:auto;width:auto;flex:none;padding:16px;pointer-events:auto}.floor-left-column .floor-device-key__summary{display:flex;align-items:center;gap:4px;flex-wrap:wrap;line-height:1.7;margin-bottom:12px}.floor-left-column .floor-device-key__summary>span{float:none;margin:0 0 0 auto;font-size:12px}
 .floor-device-key>button.floor-type-row{display:block;padding:11px 10px}.floor-type-row__title{display:flex;gap:7px;align-items:center;min-width:0}.floor-type-row__title>span{flex:1;font-size:12px;line-height:1.5}.floor-type-row__title>strong{font-size:12px;font-weight:400;white-space:nowrap;color:#99c7ff}.floor-type-row__title>i{color:#53dfad}.floor-type-row.water .floor-type-row__title>i{color:#45c9ed}.floor-type-row.camera .floor-type-row__title>i{color:#3d8fff}.floor-type-row__stats{display:flex;justify-content:space-between;gap:10px;margin:8px 0 0 19px;font-size:12px}.floor-type-row__stats>span:first-child{color:#53dfad}.floor-type-row__stats>span:last-child{color:#ffb14d}
-.floor-alarm-panel{display:flex;flex-direction:column;min-height:0;flex:1;overflow:hidden;pointer-events:auto;background:linear-gradient(145deg,rgba(20,45,88,.95),rgba(15,31,61,.93));border:1px solid rgba(82,132,201,.32);border-radius:12px;backdrop-filter:blur(10px)}.floor-alarm-panel__head{padding:16px;display:flex;justify-content:space-between;align-items:center;flex:none;gap:8px}.floor-alarm-panel__head h2{font-size:16px;color:#99c7ff;font-weight:400}.floor-alarm-panel__head>span{font-size:12px;color:#8190a5;white-space:nowrap}.floor-alarm-list{flex:1;min-height:0;overflow:auto;padding:0 12px 12px}.floor-alarm-row{display:block;width:100%;padding:12px;margin-bottom:8px;background:rgba(18,46,89,.65);border:1px solid rgba(82,132,201,.2);text-align:left;border-radius:8px;font-size:12px}.floor-alarm-row>div{display:flex;justify-content:space-between;gap:8px;align-items:center;line-height:1.5}.floor-alarm-row em{font-style:normal;font-weight:400}.floor-alarm-row p{color:#8190a5;margin:8px 0;line-height:1.6}.floor-alarm-row time{color:#8190a5;font-size:12px}.floor-alarm-row{cursor:pointer}.floor-alarm-row:focus-visible{outline:2px solid #0879ff;outline-offset:2px}.floor-alarm-row .event-actions{justify-content:flex-start;flex-wrap:wrap}.floor-alarm-row .event-actions button{min-height:30px;font-weight:400}.floor-alarm-row h3{font-size:14px;font-weight:400}.floor-alarm-row time{white-space:nowrap}.floor-alarm-row.active{border-color:#0879ff;background:rgba(8,121,255,.2)}.floor-alarms-empty{padding:26px 8px;text-align:center;font-size:12px;color:#8190a5}.floor-alarms-empty i{display:block;font-size:24px;color:#53dfad;margin-bottom:12px}
+.floor-alarm-panel{display:flex;flex-direction:column;min-height:0;flex:1;overflow:hidden;pointer-events:auto;background:linear-gradient(145deg,rgba(20,45,88,.95),rgba(15,31,61,.93));border:1px solid rgba(82,132,201,.32);border-radius:12px;backdrop-filter:blur(10px)}.floor-alarm-panel__head{padding:16px;display:flex;justify-content:space-between;align-items:center;flex:none;gap:8px}.floor-alarm-panel__head h2{font-size:16px;color:#99c7ff;font-weight:400}.floor-alarm-panel__head>span{font-size:12px;color:#8190a5;white-space:nowrap}.floor-alarm-list{flex:1;min-height:0;overflow:auto;padding:0 12px 12px}.floor-alarm-row{display:block;width:100%;padding:12px;margin-bottom:8px;background:rgba(18,46,89,.65);border:1px solid rgba(82,132,201,.2);text-align:left;border-radius:8px;font-size:12px}.floor-alarm-row>div{display:flex;justify-content:space-between;gap:8px;align-items:center;line-height:1.5}.floor-alarm-row em{font-style:normal;font-weight:400}.floor-alarm-row p{color:#8190a5;margin:8px 0;line-height:1.6}.floor-alarm-row time{color:#8190a5;font-size:12px}.floor-alarm-row .event-actions{justify-content:flex-start;flex-wrap:wrap}.floor-alarm-row .event-actions button{min-height:30px;font-weight:400}.floor-alarm-row h3{font-size:14px;font-weight:400}.floor-alarm-row time{white-space:nowrap}.floor-alarm-row.active{border-color:#0879ff;background:rgba(8,121,255,.2)}.floor-alarms-empty{padding:26px 8px;text-align:center;font-size:12px;color:#8190a5}.floor-alarms-empty i{display:block;font-size:24px;color:#53dfad;margin-bottom:12px}
 .floor-switcher{width:116px}.floor-switcher button{min-height:92px;gap:5px;padding:10px 4px}.floor-switcher button small{font-size:12px;color:#8190a5;line-height:1.3}.floor-switcher button small.danger{color:#ff8d98}.floor-switcher button small.warning{color:#ffca79}.floor-switcher button.has-alarm{border-color:rgba(239,47,79,.65)}.floor-switcher button.active small{color:#dce8f7}.floor-switcher button.active small.danger{color:#ffe2e7}.floor-switcher button.active small.warning{color:#fff3d9}.floor-device-popup{right:154px}
 .floor-device.camera:not(.alarm):not(.offline){background:#0879ff;border-color:#a5d2ff}.floor-device.water:not(.alarm):not(.offline){background:#179fc5;border-color:#9ce9f7}.floor-device.electrical:not(.alarm):not(.offline){background:#12a36a;border-color:#b2f3d6}.floor-device.selected{outline:3px solid white;box-shadow:0 0 0 6px rgba(8,121,255,.3)}
 @media(max-width:1100px) and (min-width:761px){.floor-left-column{width:260px}.floor-left-column .floor-device-key{padding:12px}.floor-switcher{width:106px}.floor-device-popup{right:138px}}
@@ -319,7 +319,7 @@
 .floor-camera-sections .floor-camera-player{margin-top:16px}
 .floor-device-popup--camera .fields{grid-template-columns:90px minmax(0,1fr)}
 
-.floor-monitor-record-status{display:flex;justify-content:flex-end;margin-bottom:10px}
+.floor-camera-sections .floor-alarm-row{cursor:default}
 
 .map-alarm-info-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.map-alarm-detail .map-alarm-info-heading .info-title{margin:0}.map-alarm-handling-status{display:flex;justify-content:flex-end;flex:none}
 
@@ -328,3 +328,42 @@
 .floor-event-selector{width:100%;background:#102746;color:#dceaff;border:1px solid #36577f;border-radius:5px;padding:8px;margin:4px 0 10px;font:inherit}.floor-event-selector option{background:#102746;color:#dceaff}
 
 .floor-type-filter{margin:10px 0 14px}.floor-type-filter>label{display:block;color:#9bbde3;font-size:12px;margin-bottom:6px}.floor-type-filter .n-base-selection{--n-color:#102746!important;--n-text-color:#dbeaff!important;--n-border:1px solid #36577f!important;--n-placeholder-color:#91abc9!important}
+
+/* 今日报警统计保持单行，栏目与收起按钮共用宽度。 */
+.body-grid{--today-alarm-width:min(400px,calc(100vw - 24px))}
+.body-grid .right-side{width:var(--today-alarm-width)}
+.body-grid .panel-edge-toggle--right{right:calc(var(--today-alarm-width) + 12px)}
+.body-grid.right-off .panel-edge-toggle--right{right:0}
+.right-side .alarm-stat-cards{grid-template-columns:repeat(4,minmax(0,1fr));overflow-x:auto}
+.right-side .alarm-stat-card>span{white-space:normal;line-height:1.6;overflow-wrap:anywhere}
+
+.right-side .alarm-stat-card{padding:12px 6px}
+
+.right-side .alarm-stat-card strong{margin-top:auto}
+
+.popup-alarm-stats>div{min-width:0;padding:0 4px}
+.popup-alarm-stats span{line-height:1.6;text-align:center;white-space:normal;overflow-wrap:anywhere}
+
+/* 报警概况、统一来源筛选与手动分页。 */
+.safety-column .safety-overview__grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;grid-auto-rows:minmax(70px,1fr)}
+.safety-column .alarm-overview-card{position:relative;padding:10px 6px 8px 30px;background:linear-gradient(135deg,#208dc4e6,#17bad7c9);border:1px solid #53d8f9;border-radius:8px;text-align:right}
+.safety-column .alarm-overview-card>i{position:absolute;left:7px;top:12px;font-size:20px;color:#a8f2ff}
+.safety-column .alarm-overview-card>span{font-size:12px;color:white;white-space:normal}
+.safety-column .alarm-overview-card strong{color:#fff;font-size:28px}.safety-column .alarm-overview-card p{margin-top:8px}
+.alarm-source-filter{display:flex;align-items:center;gap:18px;pointer-events:auto;white-space:nowrap;color:#e4f3ff;font-size:13px}
+.alarm-source-filter label{display:flex;gap:6px;align-items:center;cursor:pointer}.alarm-source-filter input{margin:0;accent-color:#22c4ef;width:15px;height:15px}
+.body-grid>.alarm-source-filter{position:absolute;z-index:6;left:348px;top:28px;padding:0 10px;height:20px;background:#092342bb;border-radius:4px}
+.floor-toolbar .alarm-source-filter{margin-left:auto;flex-shrink:0;background:#0a2444e6;padding:10px;border-radius:6px}
+.alarm-pagination{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 10px;border-top:1px solid #36577f;font-size:12px;background:#102746}
+.alarm-pagination .n-pagination{gap:5px}.alarm-pagination .n-base-selection{min-width:85px}
+@media(min-width:1750px){.body-grid>.alarm-source-filter{left:378px}}
+@media(max-width:1250px) and (min-width:761px){.body-grid>.alarm-source-filter{left:298px}.alarm-source-filter{gap:10px}}
+@media(max-width:760px){.body-grid>.alarm-source-filter{left:12px;top:12px}.floor-toolbar{flex-wrap:wrap}.floor-toolbar .alarm-source-filter{margin-left:0}.alarm-source-filter{font-size:12px}}
+
+.floor-source-filter label:has(input:checked){color:#54e5ff}
+.floor-source-filter input:focus-visible{outline:2px solid #54e5ff;outline-offset:3px}
+
+/* 消防安全指数入口与六张报警卡共用园区概况。 */
+.safety-column{grid-template-rows:minmax(310px,4fr) minmax(200px,2.6fr) minmax(240px,3.4fr);overflow:auto}
+.fire-index-card{display:flex;align-items:center;gap:14px;padding:14px 10px;margin-bottom:10px;border:1px solid #2f769e;border-radius:8px;background:linear-gradient(110deg,#093658,#102746);color:#dce8f7;flex:none}.fire-index-card:hover{border-color:#35c6fb;background:#164365}.fire-index-score{width:78px;height:78px;border:5px solid #2486b3;border-left-color:#49e1bb;border-bottom-color:#ff7189;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 0 14px #35c6fb22}.fire-index-score strong{font:500 34px D-DIN-PRO,'Microsoft YaHei',sans-serif;color:#fff}.fire-index-score span{font-size:12px;margin-left:3px}.fire-index-meta{min-width:0;flex:1}.fire-index-meta h3{font-size:14px;line-height:1.8}.fire-index-meta h3>span{display:inline-block;background:#bc334c;color:white;padding:0 6px;margin-left:3px;border-radius:4px;font-size:12px}.fire-index-meta p{font-size:10px;color:#9bbde3;margin-top:5px;line-height:1.8}.fire-index-meta small{display:block;margin-top:5px;color:#79ceff;font-size:11px}.safety-column .safety-overview__grid{grid-auto-rows:minmax(68px,1fr)}
+@media(max-width:1250px){.fire-index-card{gap:8px;padding:10px 7px}.fire-index-score{width:62px;height:62px}.fire-index-score strong{font-size:29px}.fire-index-meta h3{font-size:12px}}
