@@ -370,3 +370,6 @@
 
 /* 摄像机存在待处理预警时，选中和悬停仍保持红色。 */
 .floor-device.camera.alarm,.floor-device.camera.alarm:hover,.floor-device.camera.alarm.selected{background:#ef2f4f;border-color:#ffb8c4;color:#fff;box-shadow:0 0 0 5px rgba(239,47,79,.2)}
+
+/* 设备弹窗必须高于楼层工具栏和来源复选框，保证关闭按钮可点击。 */
+.floor-view .floor-device-popup{z-index:12;isolation:isolate}
