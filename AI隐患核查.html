@@ -346,21 +346,23 @@
     <!-- GIS 标注查看弹窗 -->
     <div id="gisModal" class="hidden fixed inset-0 z-[70] bg-black/45 flex items-center justify-center p-5"><div class="w-[720px] max-w-[95vw] bg-white rounded-xl shadow-2xl overflow-hidden"><div class="h-14 px-5 border-b flex items-center justify-between"><h3 class="font-semibold text-lg">XXXX楼栋-楼层（或者室外位置信息）</h3><button type="button" data-gis-close><i class="fa fa-times text-textLight"></i></button></div><div class="p-5"><p class="text-sm text-textSecondary mb-3">当前记录的作业区域标注位置。</p><div class="relative h-[360px] overflow-hidden rounded-lg bg-[#203b5a]" style="background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:32px 32px"><span class="absolute left-3 top-3 text-xs text-slate-400">矿区GIS底图 · 2.5D</span><div class="absolute left-0 top-[52%] w-full h-[2px] bg-slate-400/25 -rotate-[5deg]"></div><div class="absolute left-[30%] top-0 w-[2px] h-full bg-slate-400/20 rotate-[8deg]"></div><div id="gisMarker" class="absolute -translate-x-1/2 -translate-y-full text-red-500 text-3xl drop-shadow"><i class="fa fa-map-marker"></i></div><span class="absolute right-3 bottom-3 text-xs text-slate-400">比例尺 1:500</span></div><p class="mt-3 text-sm text-textSecondary">坐标：<span id="gisCoordinate"></span></p></div><div class="business-modal-footer h-16 px-5 border-t flex items-center"><button type="button" data-gis-close class="border border-borderLine rounded px-5 py-2">关闭</button></div></div></div>
 
-<script src="基础配置规则.js"></script><script src="报警演示数据.js"></script><script src="今日报警演示数据.js"></script><script src="统计明细跳转.js"></script>
+<script src="基础配置规则.js"></script><script src="报警演示数据.js?v=local-fire-reminder"></script><script src="今日报警演示数据.js"></script><script src="监测跳转.js?v=local-monitor-workflows"></script><script src="统计明细跳转.js"></script>
 <script>
 (() => {
  const tbody = document.querySelector('#alarmRecordsTable tbody');
  const template = tbody.rows[0];
- if(window.StatsDrill)tbody.replaceChildren();
+ const recordMap=new Map((window.ALARM_DEMO_RECORDS||[]).map(r=>[r.id,r]));
+ if(!window.StatsDrill){try{(JSON.parse(localStorage.getItem('global-alarm-center-v1'))?.extra||[]).forEach(r=>recordMap.set(r.id,r));}catch{}}
+ tbody.replaceChildren();
  const fragment = document.createDocumentFragment();
  const today = new Date().toLocaleDateString('sv-SE');
- window.ALARM_DEMO_RECORDS.filter(r => AlarmSourceRules.isAI(r) && (window.StatsDrill || r.time.startsWith(today))).forEach(record => {
+ Array.from(recordMap.values()).filter(r => AlarmSourceRules.isAI(r)).forEach(record => {
   const row = template.cloneNode(true);
   ['id','type','time','device','confidence','level','area','owner'].forEach((key,index)=>{
    if(index===5) row.cells[index].querySelector('span').textContent=record[key];
    else row.cells[index].textContent=record[key];
   });
-  const colors={一级:['#ef2f4f','#fff4f5'],二级:['#d98600','#fff3d9'],三级:['#d98600','#fff3d9'],四级:['#0879ff','#eef6ff']}[record.level];
+  const colors={一级:['#ef2f4f','#fff4f5'],二级:['#d98600','#fff3d9'],三级:['#d98600','#fff3d9'],四级:['#0879ff','#eef6ff']}[record.level]||['#8190a5','#fafbfd'];
   const badge=row.cells[5].querySelector('span');badge.style.color=colors[0];badge.style.background=colors[1];
   row.querySelector('img').src=record.photo;
   row.cells[13].dataset.reviewOverdueSeconds = String(record.overdueSeconds || 0);
@@ -457,7 +459,7 @@ document.getElementById('alarmDetailVideo').addEventListener('error',()=>{docume
         });
         document.querySelectorAll('[data-gis-close]').forEach(button => button.addEventListener('click', () => gisModal.classList.add('hidden')));
     </script>
-    <script src="navigation.js?v=20261102-responsibility"></script>
+    <script src="navigation.js?v=local-repeat-sound"></script>
 
 <script>
 function formatReviewOverdue(value) {
@@ -506,6 +508,13 @@ updateAlarmStats();
  empty.innerHTML = '<td colspan="15" class="px-3 py-8 text-center text-textSecondary">暂无符合条件的报警记录</td>';
  empty.hidden = true;
  tbody.appendChild(empty);
+ if(window.MonitorRouteContext&&!window.StatsDrill){
+   const route=window.MonitorRouteContext;
+   controls.alarmKeyword.value=route.keyword;
+   controls.alarmAreaFilter.value=JSON.stringify(route.areas);
+   controls.alarmTimeStart.value=route.start;controls.alarmTimeEnd.value=route.end;
+   document.querySelectorAll('#alarmScopeTabs button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.scope===route.scope)));
+ }
  if(window.StatsDrill){
    const filters=window.StatsDrill.filters||{};
    controls.alarmKeyword.value=filters.keyword||'';
@@ -594,7 +603,7 @@ window.addEventListener('load', () => {
   const lastDay = new Date(start.getFullYear(), start.getMonth()+1, 0).getDate();
   start.setDate(Math.min(day,lastDay));
   start.setHours(0,0,0,0);
-  const range=ref(window.StatsDrill?.range||[start.getTime(),end.getTime()]);
+  const range=ref(window.MonitorRouteContext?.range||window.StatsDrill?.range||[start.getTime(),end.getTime()]);
   const format=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+':'+String(d.getSeconds()).padStart(2,'0');};
   const syncRange = value => {
    ['alarmTimeStart','alarmTimeEnd'].forEach((id,index)=>{const field=document.getElementById(id);field.value=value?format(value[index]):'';field.dispatchEvent(new Event('input',{bubbles:true}));});

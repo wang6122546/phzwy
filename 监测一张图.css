@@ -373,3 +373,6 @@
 
 /* 设备弹窗必须高于楼层工具栏和来源复选框，保证关闭按钮可点击。 */
 .floor-view .floor-device-popup{z-index:12;isolation:isolate}
+
+/* State cards filter their own alarm lists; trend cards open source-specific detail pages. */
+.popup-alarm-stats>button{min-width:0;display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 4px;border-radius:6px;background:#102746;border:1px solid #36577f}.popup-alarm-stats>button.active{border-color:#35c6fb;background:#164c80}.popup-alarm-stats>button strong{font-size:24px;color:#fff;font-weight:400}.popup-alarm-stats>button span{font-size:11px;line-height:1.6;white-space:normal;text-align:center;color:#99b7df}.building-popup-events{margin-top:16px;border-top:1px solid #36577f;padding-top:12px}.building-popup-events .empty{padding:20px 8px}.trend-panel__summary>.trend-stat-button{display:block;min-width:0;text-align:left;padding:12px;border-radius:8px;background:rgba(6,20,44,.45);border:1px solid transparent;color:#99b7df}.trend-panel__summary>.trend-stat-button:hover{border-color:#3d8fff;background:#16436d}.trend-stat-button>span{font-size:12px}.trend-stat-button p{margin-top:8px}.trend-stat-button strong{font-size:26px;color:#72b7ff;font-weight:400}.trend-stat-button small{font-size:12px;margin-left:6px}.floor-device-key .empty{font-size:12px;padding:16px 6px}

@@ -1,7 +1,7 @@
 (() => {
  const today = new Date().toLocaleDateString('sv-SE');
  if(window.ALARM_DEMO_RECORDS.some(r => r.id === 'BJ' + today.replaceAll('-', '') + 'D0001')) return;
- const templates = window.ALARM_DEMO_RECORDS.slice();
+ const templates = window.ALARM_DEMO_RECORDS.filter(r => r.id !== 'FIRE-REMINDER-YONGCHUAN-20260512-112221');
  for (let index = 0; index < 8; index++) {
   window.ALARM_DEMO_RECORDS.push({...templates[index % templates.length],
    id: 'BJ' + today.replaceAll('-', '') + 'D' + String(index + 1).padStart(4, '0'),

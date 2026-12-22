@@ -14,12 +14,11 @@
   const head = document.querySelector('#areaConfigTable thead tr');
   const th = document.createElement('th'); th.className = 'px-4 py-3 text-left font-medium text-textSecondary whitespace-nowrap'; th.textContent = '责任人'; head.insertBefore(th, head.lastElementChild);
   const field = document.createElement('section'); field.className = 'area-responsibility-field';
-  field.innerHTML = '<h4>关联摄像头</h4><div id="areaCameraPreview" class="area-camera-cards"></div><h4 id="areaResponsibilityLabel">责任人</h4><button type="button" id="openAreaResponsibility" class="area-responsibility-trigger" aria-labelledby="areaResponsibilityLabel areaResponsibilityValue" aria-haspopup="dialog"><span id="areaResponsibilityValue">请选择责任人</span><i class="fa fa-angle-right" aria-hidden="true"></i></button>';
+  field.innerHTML = '<h4 id="areaResponsibilityLabel">责任人</h4><button type="button" id="openAreaResponsibility" class="area-responsibility-trigger" aria-labelledby="areaResponsibilityLabel areaResponsibilityValue" aria-haspopup="dialog"><span id="areaResponsibilityValue">请选择责任人</span><i class="fa fa-angle-right" aria-hidden="true"></i></button>';
   drawer.querySelector('.flex-1.overflow-y-auto').appendChild(field);
-  const cameraPreview = document.getElementById('areaCameraPreview'), division = document.getElementById('areaDivisionSelect');
+  const division = document.getElementById('areaDivisionSelect');
   let activeRow = null, contextRow = null, draft = {department:'',people:[]}, draftDevices = [], editMode = false, editingId = null;
   const copy = value => ({department:value?.department || '',people:[...(value?.people || [])]});
-  const deviceCards = devices => devices.length ? devices.map(device => `<article class="area-camera-card"><span class="area-camera-icon ${device.type === '移动' ? 'mobile' : ''}"><i class="fa ${device.type === '移动' ? 'fa-dot-circle-o' : 'fa-video-camera'}" aria-hidden="true"></i></span><div class="area-camera-info"><div>${esc(device.name)}</div><p>设备编号：${esc(device.code)}</p></div><span class="area-camera-type ${device.type === '移动' ? 'mobile' : ''}">${esc(device.type || '固定')}</span></article>`).join('') : '<div class="area-camera-empty">选择区域划分后自动关联摄像头</div>';
   // Fixed demo camera catalogue for the existing floor-plan rooms.
   const catalog = new Map();
   ['生产综合楼','选矿主厂房','运输转运楼'].forEach((building, b) => ['一层','二层','三层'].forEach((floor, f) => ['配电室','主控室','设备间','东侧生产区','西侧作业区'].forEach((zone, z) => {
@@ -37,7 +36,6 @@
     }).map(camera => [camera.code,camera])).values()];
   };
   const renderDraft = () => {
-    cameraPreview.innerHTML = deviceCards(draftDevices);
     const value = document.getElementById('areaResponsibilityValue');
     value.textContent = summary(draft) === '—' ? '请选择责任人' : summary(draft);
     value.classList.toggle('has-value', summary(draft) !== '—');
@@ -84,7 +82,7 @@
     draftDevices = row ? saved?.cameras || A.get(row) : [];
     renderDraft();
   };
-  division.addEventListener('change', () => { draftDevices = camerasForDivision(division.value); renderDraft(); });
+  division.addEventListener('change', () => { draftDevices = camerasForDivision(division.value); });
   table.addEventListener('click', event => {
     const action = event.target.closest('span.cursor-pointer');
     if (!action || !['编辑','新增作业区域','新增下级'].includes(action.textContent.trim())) return;

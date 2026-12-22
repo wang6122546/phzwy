@@ -528,7 +528,7 @@
 (() => {
  const source = document.currentScript.src;
  const script = document.createElement('script');
- script.src = new URL('全局报警提醒.js?v=20261102-layer', source).href;
+ script.src = new URL('全局报警提醒.js?v=local-repeat-sound', source).href;
  document.head.appendChild(script);
 })();
 

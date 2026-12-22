@@ -80,3 +80,14 @@ window.ALARM_DEMO_RECORDS = [
     "overdue": "否"
   }
 ];
+
+// Screenshot fire reminder: retain the supplied location, device and original alarm time.
+(() => {
+ const id='FIRE-REMINDER-YONGCHUAN-20260512-112221';
+ if(!window.ALARM_DEMO_RECORDS.some(r=>r.id===id))window.ALARM_DEMO_RECORDS.push({
+  id,kind:'fire',sourceType:'fire',type:'火警',alarmType:'火警',
+  device:'点型感烟火灾探测器',deviceType:'点型感烟火灾探测器',
+  area:'永川分公司综合楼',deviceLocation:'永川分公司综合楼',
+  time:'2026-05-12 11:22:21',status:'待处置',alarmStatus:'待处置'
+ });
+})();

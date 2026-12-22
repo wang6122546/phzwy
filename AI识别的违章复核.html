@@ -137,7 +137,7 @@
     </main>
     </div>
 
-    <script src="navigation.js?v=20261102-responsibility"></script>
+    <script src="navigation.js?v=local-repeat-sound"></script>
 <script>
 function styleReviewResult(button, selected) {
  const tone = {'误报':['#d98600','#fff3d9'],'确认违规':['#ef2f4f','#fff4f5'],'计划内事件':['#0879ff','#eef6ff'],'疑似':['#d98600','#fff3d9']}[button.dataset.reviewResult];
@@ -172,7 +172,7 @@ document.querySelectorAll('[data-review-result]').forEach(button => {
 updateReviewFields(document.querySelector('[data-review-result][aria-pressed="true"]').dataset.reviewResult);
 </script>
 <script src="误报类型字典.js"></script><script src="误报类型联动.js"></script>
-<script src="基础配置规则.js"></script><script src="报警演示数据.js"></script><script src="今日报警演示数据.js"></script><script>
+<script src="基础配置规则.js"></script><script src="报警演示数据.js?v=local-fire-reminder"></script><script src="今日报警演示数据.js"></script><script>
 (() => {
  const id = new URLSearchParams(location.search).get('alarmId');
  let extra = []; try { extra = JSON.parse(localStorage.getItem('global-alarm-center-v1'))?.extra || []; } catch {}
@@ -222,6 +222,7 @@ updateReviewFields(document.querySelector('[data-review-result][aria-pressed="tr
    const now=new Date();
    const updated={...base,eventJudgment:document.getElementById('reviewEventJudgment').value,status:'已复核',result,type:result==='确认违规'?document.getElementById('reviewEventType').value:base.type,level:result==='确认违规'?document.getElementById('reviewAlarmLevel').value:base.level,reviewer:'张安全',reviewTime:now.toLocaleDateString('sv-SE')+' '+now.toTimeString().slice(0,8),remark:document.querySelector('textarea')?.value.trim()||'',misreportType:result==='误报'?misreport.selectedOptions[0].textContent:''};
    localStorage.setItem('global-alarm-center-v1',JSON.stringify({...state,extra:[updated,...(state.extra||[]).filter(r=>r.id!==base.id)]}));
+   window.dispatchEvent(new CustomEvent('alarm:updated'));
    location.href='AI隐患核查.html';
   }catch(e){error.textContent=e.message;}
  };
