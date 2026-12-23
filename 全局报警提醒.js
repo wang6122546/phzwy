@@ -93,7 +93,7 @@
   function updateSoundHint(){const button=root.querySelector('.gac-dock');if(!button)return;const audioState=sound?.getState()||'locked';button.title=pending().length?(audioState==='ready'?'有待复核或未处置消防报警，每10秒统一响铃一次':audioState==='unsupported'?'当前浏览器不支持报警声音':'点击启用报警声音；有待复核或未处置消防报警时每10秒统一提醒'):'暂无待复核或未处置消防报警';}
   root.addEventListener('click', event => {
     const action=event.target.closest('[data-alarm-action]');
-    if(monitorMode&&action&&window.MonitorAlarmActions){event.preventDefault();drawerOpen=false;render();window.MonitorAlarmActions[action.dataset.alarmAction]?.(action.dataset.alarmId);return;}
+    if(monitorMode&&action&&window.MonitorAlarmActions){event.preventDefault();drawerOpen=false;render();window.MonitorAlarmActions[action.dataset.alarmAction]?.(action.dataset.alarmId,records.find(r=>r.id===action.dataset.alarmId));return;}
 
     const close = event.target.closest('[data-minimize]');
     if(close) dismissNotice(Number(close.dataset.minimize));
