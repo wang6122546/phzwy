@@ -73,7 +73,7 @@
   `;
   document.head.appendChild(style);
   const root = document.createElement('div'); root.id = 'globalAlarmCenter'; document.body.appendChild(root);
-  const actions = r => isFire(r) ? `<div class="gac-actions"><a data-fire-detail href="${esc(url('隐患违章管理-违章查处.html',r.id)+'&fromMap=1&source=fire')}">详情</a></div>` : `<div class="gac-actions"><a data-alarm-action="detail" data-alarm-id="${esc(r.id)}" href="${esc(url('AI隐患核查.html', r.id))}">详情</a><a data-alarm-action="review" data-alarm-id="${esc(r.id)}" href="${esc(url('AI识别的违章复核.html', r.id))}">复核</a></div>`;
+  const actions = r => isFire(r) ? `<div class="gac-actions"><a data-fire-detail data-alarm-action="detail" data-alarm-id="${esc(r.id)}" href="${esc(url('隐患违章管理-违章查处.html',r.id)+'&fromMap=1&source=fire')}">详情</a></div>` : `<div class="gac-actions"><a data-alarm-action="detail" data-alarm-id="${esc(r.id)}" href="${esc(url('AI隐患核查.html', r.id))}">详情</a><a data-alarm-action="review" data-alarm-id="${esc(r.id)}" href="${esc(url('AI识别的违章复核.html', r.id))}">复核</a></div>`;
   const levelBadge = r => {
     const tone = {'一级':'1','二级':'2','三级':'3','四级':'4'}[r.level] || 'unknown';
     return `<span class="gac-level gac-level--${tone}">${esc(r.level || '未分级')}</span>`;
